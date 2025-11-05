@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora Prompt Generator - สร้าง Prompt สำหรับวิดีโอ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Sora Prompt Generator</h1>
+            <p class="subtitle">สร้าง Prompt สำหรับสร้างวิดีโอด้วย Sora AI</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="custom">⚙️ ตั้งค่าเอง</button>
+            <button class="mode-btn" data-mode="viral">🔥 Viral</button>
+        </div>
+
+        <!-- Custom Mode -->
+        <div id="custom-mode" class="mode-content active">
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="subject">🎭 Subject (ตัวละครหลัก)</label>
+                    <input type="text" id="subject" placeholder="เช่น a young woman, a cat, a robot chef">
+                </div>
+
+                <div class="input-group">
+                    <label for="action">🎬 Action (การกระทำ)</label>
+                    <input type="text" id="action" placeholder="เช่น dancing under the rain, driving a car">
+                </div>
+
+                <div class="input-group">
+                    <label for="environment">🌆 Environment (ฉาก/สถานที่)</label>
+                    <input type="text" id="environment" placeholder="เช่น in Tokyo at night, on the beach">
+                </div>
+
+                <div class="input-group">
+                    <label for="style">🎨 Style (สไตล์ภาพยนตร์หรือแอนิเมชัน)</label>
+                    <input type="text" id="style" placeholder="เช่น anime style, Pixar-style 3D animation">
+                </div>
+
+                <div class="input-group">
+                    <label for="camera">💡 Camera & Lighting (มุมกล้อง/แสง)</label>
+                    <input type="text" id="camera" placeholder="เช่น cinematic lighting, drone shot, close-up">
+                </div>
+
+                <div class="input-group">
+                    <label for="optional">🕒 Optional (เวลา/อัตราส่วน)</label>
+                    <input type="text" id="optional" placeholder="เช่น 10 seconds, 9:16 aspect ratio">
+                </div>
+
+                <button class="generate-btn" id="generate-custom">✨ สร้าง Prompt</button>
+            </div>
+        </div>
+
+        <!-- Viral Mode -->
+        <div id="viral-mode" class="mode-content">
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="video-type">📹 ประเภทวิดีโอ</label>
+                    <select id="video-type">
+                        <option value="">เลือกประเภทวิดีโอ</option>
+                        <option value="cinematic">สไตล์ภาพยนตร์</option>
+                        <option value="anime">สไตล์อนิเมะญี่ปุ่น</option>
+                        <option value="animal">สัตว์ทำกิจกรรมแบบคน</option>
+                        <option value="documentary">แนวสารคดีธรรมชาติ</option>
+                        <option value="scifi">แนว Sci-Fi / เทคโนโลยี</option>
+                        <option value="surreal">แนวฝัน / Surreal</option>
+                        <option value="retro">แนวย้อนยุค 1980s</option>
+                        <option value="drama">แนวละคร/ดราม่า</option>
+                        <option value="social">สไตล์ YouTube / TikTok</option>
+                        <option value="comedy">สไตล์คอมเมดี้</option>
+                        <option value="minimalist">แนว Animation Minimalist</option>
+                        <option value="adventure">แนว Adventure</option>
+                        <option value="fantasy">แนว Fantasy</option>
+                        <option value="music">แนว Music Video</option>
+                        <option value="interview">แนว Interview Documentary</option>
+                        <option value="cartoon">แนว Cartoon</option>
+                        <option value="ai">แนว AI Storytelling</option>
+                        <option value="cooking">แนว Cooking Show</option>
+                        <option value="horror">แนว Horror</option>
+                        <option value="cartoon-animal">แนว Cartoon Animal</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="aspect-ratio">📐 อัตราส่วน</label>
+                    <select id="aspect-ratio">
+                        <option value="9:16">9:16 (Vertical - TikTok/Instagram)</option>
+                        <option value="16:9">16:9 (Horizontal - YouTube)</option>
+                        <option value="1:1">1:1 (Square - Instagram Post)</option>
+                        <option value="4:3">4:3 (Classic)</option>
+                    </select>
+                </div>
+
+                <button class="generate-btn" id="generate-viral">🔥 สร้าง Viral Prompt</button>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="result-section hidden">
+            <h2>✨ Prompt ที่สร้างแล้ว</h2>
+            <div class="prompt-output">
+                <textarea id="generated-prompt" readonly></textarea>
+                <div class="action-buttons">
+                    <button class="copy-btn" id="copy-btn">📋 คัดลอก Prompt</button>
+                    <button class="clear-btn" id="clear-btn">🗑️ ล้าง</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3>💡 เคล็ดลับ</h3>
+            <ul>
+                <li>ใช้คำอธิบายที่ชัดเจนและเฉพาะเจาะจง</li>
+                <li>เพิ่มรายละเอียดเกี่ยวกับแสงและบรรยากาศ</li>
+                <li>ระบุสไตล์ที่ต้องการให้ชัดเจน</li>
+                <li>ลองปรับแต่ง prompt หลายๆ แบบเพื่อผลลัพธ์ที่ดีที่สุด</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
